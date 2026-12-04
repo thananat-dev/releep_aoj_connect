@@ -164,6 +164,16 @@ public class ReleepAojConnectPlugin: NSObject, FlutterPlugin, FlutterStreamHandl
     }
 
     private func startBleScan() {
+        if let connected = centralManager?.retrieveConnectedPeripherals(withServices: [Self.serviceUUID]) {
+            for peripheral in connected {
+                let name = (peripheral.name ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                if name.uppercased().contains("AOJ") {
+                    let uuid = peripheral.identifier.uuidString
+                    scannedDevices[uuid] = peripheral
+                    emitEvent("SCAN_FOUND|\(name)|\(uuid)|0|\(Self.modelAoj20a)")
+                }
+            }
+        }
         centralManager?.scanForPeripherals(
             withServices: nil,
             options: [CBCentralManagerScanOptionAllowDuplicatesKey: false]
@@ -391,9 +401,12 @@ extension ReleepAojConnectPlugin: CBCentralManagerDelegate {
         advertisementData: [String: Any],
         rssi RSSI: NSNumber
     ) {
-        let localName = advertisementData[CBAdvertisementDataLocalNameKey] as? String
-        let name = peripheral.name ?? localName ?? ""
-        guard name.contains("AOJ-20A") else { return }
+        let localName = (advertisementData[CBAdvertisementDataLocalNameKey] as? String)?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let peripheralName = peripheral.name?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let name = !localName.isEmpty ? localName : peripheralName
+        guard name.uppercased().contains("AOJ") else { return }
 
         let uuid = peripheral.identifier.uuidString
         scannedDevices[uuid] = peripheral
