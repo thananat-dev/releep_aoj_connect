@@ -163,11 +163,19 @@ public class ReleepAojConnectPlugin: NSObject, FlutterPlugin, FlutterStreamHandl
         }
     }
 
+    /// Matches AOJ-20A advertised names regardless of case or separators
+    /// (e.g. "AOJ-20A", "AOJ20A", "aoj_20a"), but not other AOJ models,
+    /// because every match is reported as model AOJ-20A.
+    private static func isAoj20aName(_ name: String) -> Bool {
+        let normalized = name.uppercased().filter { $0.isLetter || $0.isNumber }
+        return normalized.contains("AOJ20A")
+    }
+
     private func startBleScan() {
         if let connected = centralManager?.retrieveConnectedPeripherals(withServices: [Self.serviceUUID]) {
             for peripheral in connected {
                 let name = (peripheral.name ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
-                if name.uppercased().contains("AOJ") {
+                if Self.isAoj20aName(name) {
                     let uuid = peripheral.identifier.uuidString
                     scannedDevices[uuid] = peripheral
                     emitEvent("SCAN_FOUND|\(name)|\(uuid)|0|\(Self.modelAoj20a)")
@@ -406,7 +414,7 @@ extension ReleepAojConnectPlugin: CBCentralManagerDelegate {
         let peripheralName = peripheral.name?
             .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         let name = !localName.isEmpty ? localName : peripheralName
-        guard name.uppercased().contains("AOJ") else { return }
+        guard Self.isAoj20aName(name) else { return }
 
         let uuid = peripheral.identifier.uuidString
         scannedDevices[uuid] = peripheral
