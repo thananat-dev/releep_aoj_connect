@@ -2,21 +2,27 @@ PODS:
   - Flutter (1.0.0)
   - permission_handler_apple (9.3.0):
     - Flutter
+  - releep_aoj_connect (0.0.3):
+    - Flutter
 
 DEPENDENCIES:
   - Flutter (from `Flutter`)
   - permission_handler_apple (from `.symlinks/plugins/permission_handler_apple/ios`)
+  - releep_aoj_connect (from `.symlinks/plugins/releep_aoj_connect/ios`)
 
 EXTERNAL SOURCES:
   Flutter:
     :path: Flutter
   permission_handler_apple:
     :path: ".symlinks/plugins/permission_handler_apple/ios"
+  releep_aoj_connect:
+    :path: ".symlinks/plugins/releep_aoj_connect/ios"
 
 SPEC CHECKSUMS:
-  Flutter: e0871f40cf51350855a761d2e70bf5af5b9b5de7
+  Flutter: 71a624a5bc0c04062bf19101d501e466baf2fb47
   permission_handler_apple: 4ed2196e43d0651e8ff7ca3483a069d469701f2d
+  releep_aoj_connect: a8fa85de64bed3bc0d1a532dd76165193cb0a1be
 
-PODFILE CHECKSUM: 819463e6a0290f5a72f145ba7cde16e8b6ef0796
+PODFILE CHECKSUM: 28bea2ee2fff7d3059f5163a7f6c457cd484b188
 
 COCOAPODS: 1.16.2

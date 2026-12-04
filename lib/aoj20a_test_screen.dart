@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:releep_aoj_connect/releep_aoj_connect.dart';
@@ -111,11 +112,15 @@ class _Aoj20aTestScreenState extends State<Aoj20aTestScreen> {
   }
 
   Future<bool> _requestPermissions() async {
-    Map<Permission, PermissionStatus> statuses = await [
-      Permission.bluetoothScan,
-      Permission.bluetoothConnect,
-      Permission.location,
-    ].request();
+    final permissions = defaultTargetPlatform == TargetPlatform.iOS
+        ? [Permission.bluetooth]
+        : [
+            Permission.bluetoothScan,
+            Permission.bluetoothConnect,
+            Permission.location,
+          ];
+
+    Map<Permission, PermissionStatus> statuses = await permissions.request();
 
     // Sometimes older OS versions return restricted for newer permissions.
     // We just check if they are explicitly denied.

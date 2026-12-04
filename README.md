@@ -34,6 +34,35 @@ This plugin requires several permissions to work on Android. Add the following t
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 ```
 
+### iOS Permissions
+
+Add the following keys to your `ios/Runner/Info.plist`:
+
+```xml
+<key>NSBluetoothAlwaysUsageDescription</key>
+<string>This app uses Bluetooth to connect to AOJ-20A thermometer devices.</string>
+<key>NSBluetoothPeripheralUsageDescription</key>
+<string>This app uses Bluetooth to connect to AOJ-20A thermometer devices.</string>
+```
+
+If you use `Aoj20aTestScreen` (or `permission_handler` for `Permission.bluetooth`), enable `PERMISSION_BLUETOOTH=1` in your `ios/Podfile`:
+
+```ruby
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    flutter_additional_ios_build_settings(target)
+    target.build_configurations.each do |config|
+      config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= [
+        '$(inherited)',
+        'PERMISSION_BLUETOOTH=1',
+      ]
+    end
+  end
+end
+```
+
+> **Note:** On iOS, CoreBluetooth does not expose hardware MAC addresses, so `SCAN_FOUND` and `BLE_READY` emit the peripheral's `identifier.uuidString`, which you can pass directly to `ReleepAojConnect.connect(...)`.
+
 ## Usage
 
 ### Using the Built-in Test Screen

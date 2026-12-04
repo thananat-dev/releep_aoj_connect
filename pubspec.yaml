@@ -1,6 +1,6 @@
 name: releep_aoj_connect
 description: "A Flutter plugin for connecting to Viatom/Lepu AOJ-20A thermometer devices via Bluetooth Low Energy (BLE)."
-version: 0.0.2
+version: 0.0.3
 homepage: https://github.com/thananat-dev/releep_aoj_connect
 
 environment:
@@ -37,6 +37,8 @@ flutter:
     platforms:
       android:
         package: com.releep.aoj_connect
+        pluginClass: ReleepAojConnectPlugin
+      ios:
         pluginClass: ReleepAojConnectPlugin
 
   # To add assets to your plugin package, add an assets section, like this:

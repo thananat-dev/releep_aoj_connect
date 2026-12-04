@@ -1,3 +1,10 @@
+## 0.0.3
+
+* Add iOS support using `CoreBluetooth` (`ReleepAojConnectPlugin.swift`).
+* Update `Aoj20aTestScreen` to request `Permission.bluetooth` on iOS.
+* Add GitHub Actions workflows for CI verification and automated `pub.dev` publishing.
+* Document iOS `Info.plist` Bluetooth permissions in `README.md`.
+
 ## 0.0.2
 
 * Fix crash on Android 14+ (`registerReceiver` requires `RECEIVER_EXPORTED`/`RECEIVER_NOT_EXPORTED`).
